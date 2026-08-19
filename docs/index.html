@@ -6,8 +6,10 @@
 
     <title>APT-DHURANDHAR | Counter-Threat Intelligence</title>
 
-    <meta name="description"
-          content="APT-DHURANDHAR — India-focused counter-threat intelligence and defensive cyber research.">
+    <meta
+        name="description"
+        content="APT-DHURANDHAR — India-focused counter-threat intelligence and defensive cyber research."
+    >
 
     <meta name="author" content="APT-DHURANDHAR">
 
@@ -19,17 +21,22 @@
 <header class="topbar">
 
     <div class="brand">
-        <div class="brand-mark">◉</div>
+        <div class="brand-mark">
+            ◉
+        </div>
 
-        <div>
-            <div class="brand-name">APT-DHURANDHAR</div>
+        <div class="brand-text">
+            <div class="brand-name">
+                APT-DHURANDHAR
+            </div>
+
             <div class="brand-subtitle">
                 COUNTER-THREAT INTELLIGENCE
             </div>
         </div>
     </div>
 
-    <nav>
+    <nav class="main-nav">
         <a href="#intelligence">INTELLIGENCE</a>
         <a href="#campaigns">CAMPAIGNS</a>
         <a href="#actors">ACTORS</a>
@@ -42,25 +49,30 @@
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero">
 
     <div class="hero-content">
 
         <div class="status">
-            ● RESEARCH PLATFORM
+            <span>●</span>
+            RESEARCH PLATFORM
         </div>
 
         <h1>
-            INDIA-FOCUSED<br>
+            INDIA-FOCUSED
             <span>COUNTER-THREAT INTELLIGENCE</span>
         </h1>
 
-        <p>
+        <p class="hero-description">
             Evidence-based cyber threat intelligence, counter-threat
-            research, infrastructure analysis and defensive security research.
+            research, infrastructure analysis, malware research,
+            campaign reconstruction and defensive security analysis.
         </p>
 
         <div class="hero-buttons">
+
             <a href="#campaigns" class="button primary">
                 EXPLORE CAMPAIGNS
             </a>
@@ -68,60 +80,146 @@
             <a href="#reports" class="button secondary">
                 VIEW REPORTS
             </a>
+
         </div>
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <input
+                id="intel-search"
+                type="search"
+                placeholder="Search actors, campaigns, malware, infrastructure..."
+                autocomplete="off"
+            >
+
+            <button id="search-button">
+                SEARCH
+            </button>
+
+        </div>
+
+        <div id="search-results"></div>
 
     </div>
 
 </section>
 
+
+<!-- INTELLIGENCE -->
 
 <section id="intelligence" class="section">
 
     <div class="section-header">
+
         <div>
-            <span class="eyebrow">INTELLIGENCE</span>
-            <h2>Threat Landscape</h2>
+            <span class="eyebrow">
+                INTELLIGENCE
+            </span>
+
+            <h2>
+                Threat Landscape
+            </h2>
         </div>
+
+        <span class="section-status">
+            PUBLIC CTI DATABASE
+        </span>
+
     </div>
+
 
     <div class="stats-grid">
 
         <div class="stat-card">
-            <span>THREAT ACTORS</span>
-            <strong>0</strong>
-            <small>Verified profiles</small>
+
+            <span>
+                THREAT ACTORS
+            </span>
+
+            <strong id="actor-count">
+                0
+            </strong>
+
+            <small>
+                Verified profiles
+            </small>
+
         </div>
 
-        <div class="stat-card">
-            <span>CAMPAIGNS</span>
-            <strong>0</strong>
-            <small>Investigated campaigns</small>
-        </div>
 
         <div class="stat-card">
-            <span>MALWARE</span>
-            <strong>0</strong>
-            <small>Analyzed families</small>
+
+            <span>
+                CAMPAIGNS
+            </span>
+
+            <strong id="campaign-count">
+                0
+            </strong>
+
+            <small>
+                Investigated campaigns
+            </small>
+
         </div>
 
+
         <div class="stat-card">
-            <span>INDICATORS</span>
-            <strong>0</strong>
-            <small>Verified indicators</small>
+
+            <span>
+                MALWARE
+            </span>
+
+            <strong id="malware-count">
+                0
+            </strong>
+
+            <small>
+                Analyzed families
+            </small>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>
+                INDICATORS
+            </span>
+
+            <strong id="ioc-count">
+                0
+            </strong>
+
+            <small>
+                Verified indicators
+            </small>
+
         </div>
 
     </div>
 
 </section>
 
+
+<!-- CAMPAIGNS -->
 
 <section id="campaigns" class="section">
 
     <div class="section-header">
 
         <div>
-            <span class="eyebrow">RESEARCH</span>
-            <h2>Latest Campaigns</h2>
+
+            <span class="eyebrow">
+                RESEARCH
+            </span>
+
+            <h2>
+                Latest Campaigns
+            </h2>
+
         </div>
 
         <span class="section-status">
@@ -130,145 +228,296 @@
 
     </div>
 
-    <div class="empty-state">
 
-        <div class="empty-icon">◎</div>
-
-        <h3>No published campaigns yet</h3>
-
-        <p>
-            DHURANDHAR investigations will appear here after
-            evidence validation and publication review.
-        </p>
-
-    </div>
+    <div
+        id="campaign-list"
+        class="intel-grid"
+    ></div>
 
 </section>
 
+
+<!-- ACTORS -->
 
 <section id="actors" class="section">
 
     <div class="section-header">
 
         <div>
-            <span class="eyebrow">ACTOR INTELLIGENCE</span>
-            <h2>Threat Actors</h2>
+
+            <span class="eyebrow">
+                ACTOR INTELLIGENCE
+            </span>
+
+            <h2>
+                Threat Actors
+            </h2>
+
         </div>
 
     </div>
 
-    <div class="empty-state">
 
-        <div class="empty-icon">◈</div>
-
-        <h3>Actor database initializing</h3>
-
-        <p>
-            Actor profiles will be published only when supported
-            by documented evidence and reliable sources.
-        </p>
-
-    </div>
+    <div
+        id="actor-list"
+        class="intel-grid"
+    ></div>
 
 </section>
 
+
+<!-- MALWARE -->
+
+<section id="malware" class="section">
+
+    <div class="section-header">
+
+        <div>
+
+            <span class="eyebrow">
+                MALWARE INTELLIGENCE
+            </span>
+
+            <h2>
+                Malware
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="malware-list"
+        class="intel-grid"
+    ></div>
+
+</section>
+
+
+<!-- INFRASTRUCTURE -->
+
+<section id="infrastructure" class="section">
+
+    <div class="section-header">
+
+        <div>
+
+            <span class="eyebrow">
+                INFRASTRUCTURE
+            </span>
+
+            <h2>
+                Infrastructure Intelligence
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="infrastructure-list"
+        class="intel-grid"
+    ></div>
+
+</section>
+
+
+<!-- REPORTS -->
 
 <section id="reports" class="section">
 
     <div class="section-header">
 
         <div>
-            <span class="eyebrow">PUBLICATIONS</span>
-            <h2>Intelligence Reports</h2>
+
+            <span class="eyebrow">
+                PUBLICATIONS
+            </span>
+
+            <h2>
+                Intelligence Reports
+            </h2>
+
         </div>
 
     </div>
 
-    <div class="report-placeholder">
 
-        <div>
-            <span class="report-label">DHURANDHAR RESEARCH</span>
-
-            <h3>
-                Evidence before attribution.
-            </h3>
-
-            <p>
-                Research reports will document campaign timelines,
-                infrastructure, malware, TTPs, indicators,
-                attribution assessments and defensive recommendations.
-            </p>
-        </div>
-
-    </div>
+    <div
+        id="report-list"
+        class="intel-grid"
+    ></div>
 
 </section>
 
 
-<section id="methodology" class="section">
+<!-- ATTRIBUTION -->
+
+<section id="attribution" class="section">
 
     <div class="section-header">
 
         <div>
-            <span class="eyebrow">ANALYTICAL FRAMEWORK</span>
-            <h2>Attribution Model</h2>
+
+            <span class="eyebrow">
+                ANALYTICAL FRAMEWORK
+            </span>
+
+            <h2>
+                Attribution Model
+            </h2>
+
         </div>
 
+        <span class="section-status">
+            100 POINT MODEL
+        </span>
+
     </div>
+
 
     <div class="score-grid">
 
-        <div>
-            <span>Infrastructure overlap</span>
-            <strong>20</strong>
+        <div class="score-card">
+            <span>
+                Infrastructure overlap
+            </span>
+
+            <strong>
+                +20
+            </strong>
         </div>
 
-        <div>
-            <span>Malware overlap</span>
-            <strong>20</strong>
+
+        <div class="score-card">
+            <span>
+                Malware overlap
+            </span>
+
+            <strong>
+                +20
+            </strong>
         </div>
 
-        <div>
-            <span>TTP overlap</span>
-            <strong>15</strong>
+
+        <div class="score-card">
+            <span>
+                TTP overlap
+            </span>
+
+            <strong>
+                +15
+            </strong>
         </div>
 
-        <div>
-            <span>Targeting overlap</span>
-            <strong>15</strong>
+
+        <div class="score-card">
+            <span>
+                Targeting overlap
+            </span>
+
+            <strong>
+                +15
+            </strong>
         </div>
 
-        <div>
-            <span>Timing correlation</span>
-            <strong>10</strong>
+
+        <div class="score-card">
+            <span>
+                Timing correlation
+            </span>
+
+            <strong>
+                +10
+            </strong>
         </div>
 
-        <div>
-            <span>Language/lure similarity</span>
-            <strong>5</strong>
+
+        <div class="score-card">
+            <span>
+                Language / lure similarity
+            </span>
+
+            <strong>
+                +05
+            </strong>
         </div>
 
-        <div>
-            <span>Independent corroboration</span>
-            <strong>15</strong>
+
+        <div class="score-card">
+            <span>
+                Independent corroboration
+            </span>
+
+            <strong>
+                +15
+            </strong>
+        </div>
+
+
+        <div class="score-card total">
+
+            <span>
+                TOTAL
+            </span>
+
+            <strong>
+                100
+            </strong>
+
         </div>
 
     </div>
 
+
+    <div class="confidence-grid">
+
+        <div>
+            <strong>80–100</strong>
+            <span>HIGH</span>
+        </div>
+
+        <div>
+            <strong>60–79</strong>
+            <span>MEDIUM</span>
+        </div>
+
+        <div>
+            <strong>40–59</strong>
+            <span>LOW</span>
+        </div>
+
+        <div>
+            <strong>0–39</strong>
+            <span>INSUFFICIENT</span>
+        </div>
+
+    </div>
+
+
     <p class="method-note">
-        Attribution scoring is an analytical aid and does not
-        constitute definitive attribution. Alternative hypotheses,
-        source reliability and evidence quality are considered.
+
+        Attribution scoring is an analytical aid and does not constitute
+        definitive attribution. Source reliability, evidence quality,
+        alternative hypotheses and independent corroboration must also
+        be considered.
+
     </p>
 
 </section>
 
 
+<!-- MISSION -->
+
 <section class="mission">
 
     <div class="mission-inner">
 
-        <span class="eyebrow">MISSION</span>
+        <span class="eyebrow">
+            DHURANDHAR MISSION
+        </span>
 
         <h2>
             Identify. Analyze. Document. Defend.
@@ -284,22 +533,66 @@
 </section>
 
 
+<!-- DISCLAIMER -->
+
+<section class="disclaimer">
+
+    <div>
+
+        <strong>
+            Research Status
+        </strong>
+
+        <p>
+            APT-DHURANDHAR is an independent CTI research identity.
+            It is not an official designation of MITRE, the Government
+            of India, RAW, IB, military, police or any other government
+            agency.
+        </p>
+
+    </div>
+
+
+    <div>
+
+        <strong>
+            MITRE ATT&CK
+        </strong>
+
+        <p>
+            MITRE Group ID:
+            <span class="not-assigned">
+                Not assigned
+            </span>
+        </p>
+
+    </div>
+
+</section>
+
 </main>
 
 
 <footer>
 
-    <div>
-        <strong>APT-DHURANDHAR</strong>
-        <span>India-focused CTI research</span>
+    <div class="footer-brand">
+        <strong>
+            APT-DHURANDHAR
+        </strong>
+
+        <span>
+            India-focused CTI research
+        </span>
     </div>
 
-    <div>
-        MITRE ATT&CK ID: <strong>Not assigned</strong>
-    </div>
 
     <div>
-        Independent research identity
+        Evidence before attribution.
+    </div>
+
+
+    <div>
+        Independent research identity.
     </div>
 
 </footer>
